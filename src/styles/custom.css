@@ -310,3 +310,305 @@
 		line-height: 1.8;
 	}
 }
+
+/*
+  Home intro.
+
+  The tagline inherited the display size, so "友人A" and the sentence under it
+  were two 56px headings that differed only in colour. A sentence belongs one
+  step below the page title: 16-21px, regular weight, secondary colour, and a
+  measure that keeps it to one line on a desktop.
+*/
+.home-intro .intro__subtitle {
+	margin-block-start: var(--spacing-4);
+	font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3125rem);
+	font-weight: 400;
+	line-height: var(--leading-relaxed);
+	letter-spacing: 0;
+	color: var(--color-text-secondary);
+	max-width: 44ch;
+	text-wrap: pretty;
+}
+
+/*
+  Single- and two-post grids.
+
+  .post-grid uses auto-fill, so a category with one post still laid out three
+  362px tracks and left two-thirds of the row empty. Size the grid to what it
+  holds: one card centred at a comfortable width, two cards filling the row.
+*/
+.frame > .post-grid:has(> :only-child) {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 34rem;
+	margin-inline: auto;
+}
+
+@media (min-width: 700px) {
+	.frame > .post-grid:has(> :nth-child(2):last-child) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/*
+  Article rail.
+
+  The right rail is 200px of empty space when a post has no h2/h3 (13 of 24)
+  and the sidebar widget area holds no widgets. Mirror the rail's width on
+  the left instead: the body column keeps its 680px measure and now sits
+  centred, with no hole on either side. The rail itself leaves the grid.
+*/
+@media (min-width: 1100px) {
+	body .post-layout:not(:has(.toc:not([hidden]), .post-widgets .widget)) {
+		grid-template-columns:
+			minmax(9rem, var(--meta-col-width))
+			minmax(36rem, var(--content-width))
+			minmax(9rem, var(--meta-col-width));
+	}
+
+	body
+		.post-layout:not(:has(.toc:not([hidden]), .post-widgets .widget))
+		.post-rail {
+		display: none;
+	}
+}
+
+/*
+  Archive rows.
+
+  A 240px thumbnail pushed each row to 222px, so a 900px-tall screen showed
+  two rows and the top of a third. 180px keeps the image meaningful; the text
+  stack sets the row height, so tighten its gaps too.
+*/
+body .archive__list .post--row {
+	grid-template-columns: minmax(0, 1fr) clamp(7.5rem, 16%, 11.25rem);
+	padding-block: var(--spacing-6);
+}
+
+body .archive__list .post--row .post__body {
+	gap: var(--spacing-3);
+}
+
+/* An archive header is an index label, not a poster. */
+body:has(.archive-intro) .intro,
+body:has(.archive-band) .intro {
+	padding-block: var(--spacing-10) var(--spacing-6);
+}
+
+/*
+  Article body.
+
+  Section headings sat on the paragraph gap, so an h2 read as one more
+  paragraph. Give h2/h3 a real section break and pull the next paragraph back
+  up. Quotes get a tinted panel, a heavier rule, and secondary text instead of
+  body-coloured text behind a 2px line.
+*/
+.prose > h2 {
+	margin-block-start: 2.5em;
+}
+
+.prose > h3 {
+	margin-block-start: 2em;
+}
+
+.prose > :is(h2, h3) + * {
+	margin-block-start: 0.65em;
+}
+
+.prose blockquote:where(:not([class*="emdash"])) {
+	padding: 0.9em 1.25em 0.9em 1.1em;
+	border-inline-start: 3px solid var(--color-border-strong);
+	border-radius: 0 var(--radius) var(--radius) 0;
+	background: var(--color-fill);
+	color: var(--color-text-secondary);
+}
+
+.prose figcaption {
+	max-width: 60ch;
+	margin-inline: auto;
+	font-size: var(--font-size-xs);
+	text-wrap: balance;
+}
+
+/*
+  Table of contents.
+
+  The rail was drawn on the list and the active bar on the link, so the two
+  only met at a sub-pixel edge. Draw the rail on each link instead: one
+  continuous 2px line, the active item's segment goes solid, and 1.55 leading
+  separates wrapped lines from the next item.
+*/
+@media (min-width: 1100px) {
+	body .post-rail .toc__list {
+		border-inline-start: 0;
+	}
+
+	body .post-rail .toc .toc__link {
+		margin-inline-start: 0;
+		padding-block: 6px;
+		border-inline-start: 2px solid var(--color-border);
+		line-height: 1.55;
+	}
+
+	body .post-rail .toc .toc__link[aria-current="true"] {
+		border-inline-start-color: var(--color-text);
+	}
+}
+
+/*
+  Card type at the larger grid sizes.
+
+  The card's title and excerpt were sized for a 362px three-column tile. A
+  one- or two-post grid renders the same card at 544-556px, where an 18px
+  title is outweighed by the image. Step the type up from the card's own
+  width, so the three-column grid keeps its current scale.
+*/
+.post--card {
+	container-type: inline-size;
+}
+
+@container (min-width: 30rem) {
+	body .post.post--card .post__title {
+		font-size: var(--font-size-xl);
+	}
+
+	body .post.post--card .post__excerpt {
+		font-size: 0.9375rem;
+	}
+}
+
+/*
+  Card hover.
+
+  The image zoom ran at 500ms while the card's shadow settled at 250ms, so
+  one hover moved at two speeds. Match the shadow, and only zoom on devices
+  that actually hover: a tap should not leave the image scaled, and reduced
+  motion should not snap it to a larger size. The zoom lives in a scoped rule
+  with two data-attribute selectors, so switching it off here needs
+  !important.
+*/
+body .post .post__image img {
+	transition-duration: 250ms;
+}
+
+@media (hover: none) {
+	body .post:has(.post__link:hover, .post__media:hover) .post__image img {
+		scale: 1 !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body .post:has(.post__link:hover, .post__media:hover) .post__image img {
+		scale: 1 !important;
+	}
+}
+
+/*
+  Small icon controls.
+
+  .btn already compresses to 0.96 on press; the theme switcher and the header
+  search icon had no press state, so clicking them felt dead.
+*/
+body .theme-switcher .theme-btn,
+body .site-header__actions .icon-btn {
+	transition:
+		color var(--transition-fast),
+		background-color var(--transition-fast),
+		box-shadow var(--transition-fast),
+		scale var(--transition-fast);
+}
+
+body .theme-switcher .theme-btn:active,
+body .site-header__actions .icon-btn:active {
+	scale: 0.94;
+}
+
+/*
+  Mobile platform.
+
+  The browser's own mobile tells: a blue tap flash, a 300ms wait to rule out
+  a double-tap zoom, long-press selecting a button label, and a page one URL
+  bar taller than the screen. Controls get press feedback instead of the
+  highlight; prose stays selectable.
+*/
+html {
+	-webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+[role="button"] {
+	touch-action: manipulation;
+}
+
+html body {
+	min-height: 100dvh;
+}
+
+.btn,
+.theme-btn,
+.icon-btn,
+.chip,
+.site-nav a,
+.site-footer__links a,
+.toc__link,
+.arrow-link,
+.pagination a {
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.post__media {
+	-webkit-touch-callout: none;
+}
+
+/* The browser highlight was the only press feedback; links get a quiet one. */
+a:active {
+	opacity: 0.7;
+}
+
+.btn:active,
+.icon-btn:active {
+	opacity: 1;
+}
+
+.post__media:active {
+	opacity: 0.85;
+}
+
+/*
+  Header search results.
+
+  The results panel toggles `hidden`, so it appeared and disappeared in one
+  frame under the input. Fade and drop it 4px from the input, and leave the
+  same way. `display` is transitioned with allow-discrete so the hidden
+  attribute can animate at all.
+*/
+.site-search-results {
+	opacity: 1;
+	translate: 0 0;
+	transition:
+		opacity var(--transition-fast),
+		translate var(--transition-fast),
+		display var(--transition-fast) allow-discrete;
+}
+
+.site-search-results[hidden] {
+	opacity: 0;
+	translate: 0 -4px;
+}
+
+@starting-style {
+	.site-search-results:not([hidden]) {
+		opacity: 0;
+		translate: 0 -4px;
+	}
+}
+
+/* Keep the fade, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+	.site-search-results,
+	.site-search-results[hidden] {
+		translate: 0;
+	}
+}

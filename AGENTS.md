@@ -135,6 +135,7 @@ Never overwritten by a sync:
 
 - `src/endpoints/image.ts` and the `imageEndpoint` integration in `astro.config.mjs` (path-style media keys)
 - `src/components/CodeBlock.astro`
+- `src/components/MobileChrome.astro` (theme-color metas and their theme-switcher observer)
 - `src/styles/custom.css` (site typography and any future overrides)
 - `wrangler.jsonc` (D1, R2, KV bindings and the hourly cron)
 - `seed/seed.json.gz`, `seed/README.md`, `public/media/`, `public/images/`
@@ -149,23 +150,24 @@ Re-apply these local changes after replacing the upstream file:
 | File | Local change |
 | --- | --- |
 | `astro.config.mjs` | Workers Cache (`cache`, `routeRules`), custom `/_image` endpoint, `d1({ coalesce: true })`, and no `fonts:` entry (system stack lives in `custom.css`) |
-| `src/layouts/Base.astro` | `custom.css` import (after `theme.css`), no `<Font>` tags, favicon links, Cloudflare Web Analytics beacon, footer meta link underline, search input `aria-label` |
-| `src/styles/theme.css` | Stays stock: `:root` is empty, no local overrides |
+| `src/layouts/Base.astro` | `custom.css` import (after `theme.css`), no `<Font>` tags, favicon links, Cloudflare Web Analytics beacon, footer meta link underline, search input `aria-label`, `MobileChrome` import for the theme-color tags |
+| `src/styles/theme.css` | `:root` block: dark-mode text greys and one extra step of surface/border separation. No light-mode overrides |
 | `src/utils/locale.ts` | `SITE_LOCALE = "zh-CN"` fallback, so dates, `<html lang>`, and the RSS language are Chinese without an Astro `i18n` config |
 | `src/pages/posts/[slug].astro` | `CodeBlock` mapping and the comment-closing logic (`getCollectionInfo().commentsClosedAfterDays`) |
+| `src/components/PostCard.astro` | `sizes.row` 240px → 180px (matches the archive thumbnail) |
 | `src/pages/pages/[slug].astro` | `CodeBlock` mapping |
 | `src/pages/rss.xml.ts` | Lower-case the feed `<language>` |
 | `src/worker.ts` | `generalCron: "0 * * * *"` |
 | `tsconfig.json` | `astro/tsconfigs/strict` and the local `include` list |
 | `package.json` | Package name, EmDash label, dependency ranges |
 
-Keep new site styling in the `:root` block of `theme.css`, so a sync only has to re-apply one block instead of scattered edits.
+Keep new design tokens in the `:root` block of `theme.css`, so a sync only has to re-apply one block; component and layout overrides belong in `custom.css`, which upstream never replaces.
 
 ## What not to do
 
-- Don't add an accent colour or coloured section backgrounds. The site is black, white, and photography -- the theme ships that way and `theme.css` has no overrides.
+- Don't add an accent colour or coloured section backgrounds. The site is black, white, and photography -- `theme.css` only lifts dark-mode greys, it does not add colour.
 - Don't replace the system Chinese stack with a display sans (Bebas, Anton, etc.). Headings rely on weight contrast, not novelty faces.
-- Don't collapse the article gutter on desktop -- it's part of the reading experience.
+- Don't collapse the article gutter on desktop while the rail has content -- it's part of the reading experience. The one exception is the empty-rail rule in `custom.css`, which mirrors the gutter when a post has no TOC and the sidebar has no widgets.
 - Don't use stock blog copy ("Welcome to my blog", "Stay tuned for more"). Write a real tagline that says what this blog is about.
 - Don't seed the home page with three identical placeholder posts. If you only have one real post, show one real post.
 - Comments are enabled on posts and rendered on the post detail page. Configure moderation before publishing the site, or remove `commentsEnabled` and the comments UI together.

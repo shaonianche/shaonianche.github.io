@@ -1,0 +1,42 @@
+---
+/**
+ * Mobile browser chrome.
+ *
+ * Two theme-color tags so the address bar matches the OS preference on first
+ * paint, plus a small observer that keeps them in step when the theme switcher
+ * sets a class. Kept out of Base.astro so an upstream sync only has to re-add
+ * the import and the tag below.
+ */
+---
+
+<meta
+	name="theme-color"
+	media="(prefers-color-scheme: light)"
+	content="#fafafa"
+/>
+<meta
+	name="theme-color"
+	media="(prefers-color-scheme: dark)"
+	content="#0a0a0a"
+/>
+
+<script>
+	const root = document.documentElement;
+	const metas = document.querySelectorAll('meta[name="theme-color"]');
+	const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+	function applyThemeColor() {
+		const dark =
+			root.classList.contains("dark") ||
+			(!root.classList.contains("light") && prefersDark.matches);
+		const color = dark ? "#0a0a0a" : "#fafafa";
+		metas.forEach((meta) => meta.setAttribute("content", color));
+	}
+
+	applyThemeColor();
+	new MutationObserver(applyThemeColor).observe(root, {
+		attributes: true,
+		attributeFilter: ["class"],
+	});
+	prefersDark.addEventListener("change", applyThemeColor);
+</script>
