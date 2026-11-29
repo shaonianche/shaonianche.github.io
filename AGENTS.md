@@ -135,6 +135,7 @@ Never overwritten by a sync:
 
 - `src/endpoints/image.ts` and the `imageEndpoint` integration in `astro.config.mjs` (path-style media keys)
 - `src/components/CodeBlock.astro`
+- `src/components/TiqianProse.astro` (wraps the body prose in `<tiqian-prose>` for CJK typesetting enhancement via `@tiqian/web-component`)
 - `src/components/MobileChrome.astro` (theme-color metas and their theme-switcher observer)
 - `src/styles/custom.css` (site typography and any future overrides)
 - `wrangler.jsonc` (D1, R2, KV bindings and the hourly cron)
@@ -153,9 +154,9 @@ Re-apply these local changes after replacing the upstream file:
 | `src/layouts/Base.astro` | `custom.css` import (after `theme.css`), no `<Font>` tags, favicon links, Cloudflare Web Analytics beacon, footer meta link underline, search input `aria-label`, `MobileChrome` import for the theme-color tags |
 | `src/styles/theme.css` | `:root` block: dark-mode text greys and one extra step of surface/border separation. No light-mode overrides |
 | `src/utils/locale.ts` | `SITE_LOCALE = "zh-CN"` fallback, so dates, `<html lang>`, and the RSS language are Chinese without an Astro `i18n` config |
-| `src/pages/posts/[slug].astro` | `CodeBlock` mapping and the comment-closing logic (`getCollectionInfo().commentsClosedAfterDays`) |
+| `src/pages/posts/[slug].astro` | `CodeBlock` mapping, the comment-closing logic (`getCollectionInfo().commentsClosedAfterDays`), and `TiqianProse` wrapping the body copy |
 | `src/components/PostCard.astro` | `sizes.row` 240px → 180px (matches the archive thumbnail) |
-| `src/pages/pages/[slug].astro` | `CodeBlock` mapping |
+| `src/pages/pages/[slug].astro` | `CodeBlock` mapping and `TiqianProse` wrapping the body copy |
 | `src/pages/rss.xml.ts` | Lower-case the feed `<language>` |
 | `src/worker.ts` | `generalCron: "0 * * * *"` |
 | `tsconfig.json` | `astro/tsconfigs/strict` and the local `include` list |

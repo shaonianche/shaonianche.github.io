@@ -1,0 +1,21 @@
+---
+// Progressive enhancement for CJK body copy: tiqian re-composes line breaks,
+// punctuation spacing and justification in the browser. Without JavaScript —
+// or for paragraphs it cannot handle — the original semantic HTML renders
+// unchanged. Local file, never overwritten by upstream template syncs.
+
+interface Props {
+	class?: string;
+	[key: string]: unknown;
+}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<tiqian-prose class:list={["prose", className]} {...rest}>
+	<slot />
+</tiqian-prose>
+
+<script>
+	import "@tiqian/web-component/auto";
+</script>

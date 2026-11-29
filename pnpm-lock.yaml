@@ -132,6 +132,9 @@ importers:
       '@emdash-cms/cloudflare':
         specifier: ^1.4.0
         version: 1.4.0(7e8bf458f1a461aab2c72f3b5f83f34f)
+      '@tiqian/web-component':
+        specifier: 0.1.0-alpha.21
+        version: 0.1.0-alpha.21
       astro:
         specifier: ^7.4.5
         version: 7.4.5(@types/node@26.6.4)(esbuild@0.28.2)(yaml@2.9.1)
@@ -1834,6 +1837,23 @@ packages:
       prosemirror-view: ^1.9.10
       y-protocols: ^1.0.1
       yjs: ^13.5.38
+
+  '@tiqian/core@0.1.0-alpha.21':
+    resolution: {integrity: sha512-CqPJw+W32PJn1lPgSjGD8heMihMCcd1FOai9Kreb4qVVCB/axdBMI+e+JR2Sd04m134xb/UHc4i4346wXQPG8g==}
+    engines: {node: '>=22'}
+
+  '@tiqian/engine@0.1.0-alpha.21':
+    resolution: {integrity: sha512-QdiMhSNKgMByzMScZ0/1lzX7Gx0mlOV8gzttxI4P8UF0/lHLOCMRUvwLiOSmC/oJpihd+4U/imkcC9ux0E96fQ==}
+
+  '@tiqian/protocol@0.1.0-alpha.21':
+    resolution: {integrity: sha512-FSR/q7YQpyMN5pWbewleiIKVz8YojQXMlyVUCNIc/xVouj6tXFCJyO9tsaLpBrocikhxjsuuuWfXcVnM0MeORQ==}
+
+  '@tiqian/shared@0.1.0-alpha.21':
+    resolution: {integrity: sha512-XGMEq2F+PXlDhPFnIINEeex+LZ5voisywHf+3uUdbj4h56iEdY7h8R4ourNI4ji3weqeuUUFB+94xd8z3igkpw==}
+
+  '@tiqian/web-component@0.1.0-alpha.21':
+    resolution: {integrity: sha512-gO6OmR1uDOLUegHCa2J7SFIWgQAm0QMjrh4N90bY0ySUBKsI6GA550QykVXqJRk9g8ETA4fsMS02YqqAYx7vKA==}
+    engines: {node: '>=22'}
 
   '@tybys/wasm-util@0.10.4':
     resolution: {integrity: sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A==}
@@ -5607,6 +5627,25 @@ snapshots:
       prosemirror-view: 1.42.6
       y-protocols: 1.0.7(yjs@13.6.33)
       yjs: 13.6.33
+
+  '@tiqian/core@0.1.0-alpha.21':
+    dependencies:
+      '@tiqian/engine': 0.1.0-alpha.21
+      '@tiqian/protocol': 0.1.0-alpha.21
+      '@tiqian/shared': 0.1.0-alpha.21
+
+  '@tiqian/engine@0.1.0-alpha.21': {}
+
+  '@tiqian/protocol@0.1.0-alpha.21': {}
+
+  '@tiqian/shared@0.1.0-alpha.21':
+    dependencies:
+      '@tiqian/engine': 0.1.0-alpha.21
+      '@tiqian/protocol': 0.1.0-alpha.21
+
+  '@tiqian/web-component@0.1.0-alpha.21':
+    dependencies:
+      '@tiqian/core': 0.1.0-alpha.21
 
   '@tybys/wasm-util@0.10.4':
     dependencies:

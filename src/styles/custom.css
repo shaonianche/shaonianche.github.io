@@ -285,6 +285,12 @@
 	}
 }
 
+/* tiqian-prose is an inline unknown element until the definition loads;
+   block it up-front so no-JS and pre-hydration rendering match. */
+tiqian-prose {
+	display: block;
+}
+
 /* Long-form reading: 18px body with Chinese-friendly leading. */
 .prose {
 	line-height: 1.85;

@@ -8,6 +8,7 @@ import {
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
+import TiqianProse from "../../components/TiqianProse.astro";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
 
@@ -46,12 +47,12 @@ const seo = getSeoMeta(page, {
 				<h1 class="page__title" {...page.edit.title}>{page.data.title}</h1>
 			</header>
 
-			<div class="prose page__body" {...page.edit.content}>
+			<TiqianProse class="page__body" {...page.edit.content}>
 				<PortableText
 					value={page.data.content}
 					components={{ type: { code: CodeBlock } }}
 				/>
-			</div>
+			</TiqianProse>
 		</div>
 	</article>
 </Base>

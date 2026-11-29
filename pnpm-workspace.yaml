@@ -11,7 +11,12 @@ allowBuilds:
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - emdash
-  - "@emdash-cms/*"
+  - '@emdash-cms/*'
+  - '@tiqian/core@0.1.0-alpha.21'
+  - '@tiqian/engine@0.1.0-alpha.21'
+  - '@tiqian/protocol@0.1.0-alpha.21'
+  - '@tiqian/shared@0.1.0-alpha.21'
+  - '@tiqian/web-component@0.1.0-alpha.21'
 blockExoticSubdeps: true
 
 # Security overrides for transitive dependencies flagged by Dependabot.
