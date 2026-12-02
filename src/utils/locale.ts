@@ -1,16 +1,11 @@
 import { getI18nConfig } from "emdash";
 
 /**
- * Locale used when the site has no Astro `i18n` config. This site is
- * Chinese-only, so dates and the `<html lang>` attribute follow zh-CN
- * instead of the template's en-US default.
+ * The default locale from the site's Astro `i18n` config, if it names a
+ * language this runtime can format. 本站中文内容，回退到 zh-CN 而非模板的 en-US。
  */
 const SITE_LOCALE = "zh-CN";
 
-/**
- * The default locale from the site's Astro `i18n` config, if it names a
- * language this runtime can format. Falls back to the site locale above.
- */
 export function getSiteLocale(): string {
 	const locale = getI18nConfig()?.defaultLocale;
 	if (!locale) return SITE_LOCALE;
@@ -22,11 +17,20 @@ export function getSiteLocale(): string {
 	}
 }
 
+const DATE_FORMATS_KEY = Symbol.for("emdash:template-blog:date-formats");
+const g = globalThis as Record<symbol, unknown>;
+// eslint-disable-next-line typescript/no-unsafe-type-assertion -- globalThis singleton pattern
+const dateFormats = (g[DATE_FORMATS_KEY] ??= new Map()) as Map<string, Intl.DateTimeFormat>;
+
 /** Formats a date in the site's locale. */
 export function formatDate(date: Date, month: "long" | "short"): string {
-	return date.toLocaleDateString(getSiteLocale(), {
-		year: "numeric",
-		month,
-		day: "numeric",
-	});
+	if (Number.isNaN(date.getTime())) return "Invalid Date";
+	const locale = getSiteLocale();
+	const key = `${locale}:${month}`;
+	let format = dateFormats.get(key);
+	if (!format) {
+		format = new Intl.DateTimeFormat(locale, { year: "numeric", month, day: "numeric" });
+		dateFormats.set(key, format);
+	}
+	return format.format(date);
 }

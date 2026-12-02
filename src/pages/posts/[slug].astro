@@ -26,13 +26,16 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
-const { entry: post, cacheHint } = await getEmDashEntry("posts", slug);
+// EmDash 1.6：未命中时 cacheHint 也带集合标签，先把 hint 交给
+// Astro.cache.set() 再 rewrite 到 /404，缺失条目的 404 被缓存后
+// 发布该条目时可以精确失效。
+const { entry: post, error, cacheHint } = await getEmDashEntry("posts", slug);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 if (!post) {
 	return Astro.rewrite("/404");
 }
-
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const postsCollection = await getCollectionInfo("posts");
 const commentsClosedAfterDays = postsCollection?.commentsClosedAfterDays ?? 0;

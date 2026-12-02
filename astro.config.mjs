@@ -4,6 +4,7 @@ import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
+import { Features } from "lightningcss";
 
 /**
  * 自定义图片端点（/_image）：EmDash 默认端点只接受扁平 storage key，
@@ -32,6 +33,16 @@ export default defineConfig({
 	// 默认 imageService "cloudflare-binding"：通过 IMAGES 绑定做实时缩放
 	// （Images Free 计划每月 5000 次唯一变换免费，本站用量远低于此）。
 	adapter: cloudflare(),
+	// 与上游 v1.5.0 同步：保持 light-dark() 原样输出，生产构建里页脚的
+	// 主题切换才能生效。否则 Lightning CSS 会把它展开成只跟随
+	// prefers-color-scheme 的变量，Base.astro 里 :root.light / :root.dark
+	// 的 color-scheme 规则够不到；不支持的浏览器回退 tokens.css 的浅色值。
+	vite: {
+		css: {
+			transformer: "lightningcss",
+			lightningcss: { exclude: Features.LightDark },
+		},
+	},
 	// 官方 blog 模板的图片组件依赖这两个默认值（ constrained 布局 + 响应式样式）
 	image: {
 		layout: "constrained",
