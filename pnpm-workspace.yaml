@@ -25,7 +25,7 @@ blockExoticSubdeps: true
 # because miniflare expects 7.x while unifont expects 8.x.
 overrides:
   # GHSA-cg2g-xh64-v4q7, GHSA-mrv2-3pqr-j5jr, GHSA-c6gr-qvv4-5v3f (critical)
-  dompurify: 3.4.17
+  dompurify: 3.5.1
   # GHSA-27r3-jxmh-p828 (high) and GHSA-6pq8-jhm2-2vcw (moderate)
   body-parser: 2.4.0
   qs: 6.16.1
@@ -43,6 +43,7 @@ overrides:
   zod: 4.6.6
   # GHSA-w74x-v6f9-j3xg, GHSA-xhq7-xmqj-769h, GHSA-wjr9-j795-jxcr,
   # GHSA-333x-w4r6-6crp
+  ws: 8.23.1
   fast-uri: 3.1.9
   # GHSA-rxp7-6hxx-x8q5
   ip-address: 10.7.4
