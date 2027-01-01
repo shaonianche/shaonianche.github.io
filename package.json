@@ -22,7 +22,7 @@
     "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/react": "^7.1.9",
     "@emdash-cms/cloudflare": "~1.7.0",
-    "@tiqian/web-component": "0.1.0-alpha.21",
+    "@tiqian/web-component": "0.1.0-alpha.22",
     "astro": "^7.4.14",
     "emdash": "~1.7.0",
     "react": "19.3.1",
